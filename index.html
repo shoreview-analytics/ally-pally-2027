@@ -43,7 +43,7 @@ h1 { font-family: var(--pixel); font-weight: 400; font-size: clamp(15px, 3.4vw, 
   text-shadow: 3px 3px 0 var(--surface) }
 h1 .red { color: var(--red) }
 .sub { color: var(--muted); font-size: 13px; max-width: 60ch }
-header #built { font-family: var(--pixel); font-size: 9px; line-height: 1.8; color: var(--ink); background: var(--surface); border: 2px solid var(--edge); padding: 6px 8px; border-radius: 3px }
+header #built { font: 700 12px/1.5 var(--body); color: var(--ink); background: var(--surface); border: 2px solid var(--edge); padding: 6px 8px; border-radius: 3px }
 /* pressable arcade buttons */
 nav { display: flex; gap: 10px; margin-block: 18px; flex-wrap: wrap }
 nav button, .more { font: 400 11px/1 var(--pixel); text-transform: uppercase; padding: 12px 14px; border: 3px solid var(--edge); background: var(--surface); color: var(--ink);
@@ -69,23 +69,24 @@ th.sortable[aria-sort]::after { content: " \25BC"; color: var(--red) }
 th.sortable[aria-sort="ascending"]::after { content: " \25B2" }
 td { padding: 8px; border-bottom: 2px dotted var(--surface-2); text-align: right; white-space: nowrap }
 tbody tr:hover td { background: var(--gold-soft) }
-td.name { font-weight: 700 }
-.pill { display: inline-block; font: 400 8px/1 var(--pixel); text-transform: uppercase; padding: 4px 5px; border: 2px solid var(--edge); border-radius: 2px; margin-left: 8px; vertical-align: 2px }
+td.name { font-weight: 700; white-space: normal; min-width: 9ch }
+.pill { display: inline-block; font: 700 10px/1 var(--body); letter-spacing: .04em; text-transform: uppercase; padding: 4px 5px; border: 2px solid var(--edge); border-radius: 2px; margin-left: 8px; vertical-align: 2px }
 .pill.seed { background: var(--green); color: #fff }
 .pill.ranked { background: var(--surface-2); color: var(--ink) }
 .pill.q { background: var(--red); color: #fff }
-.barcell { min-width: 170px }
+.barcell { width: 1% }
+#odds-table th:nth-child(2) { width: 30% }
 .bar { display: flex; align-items: center; gap: 8px; justify-content: flex-end }
-.bar i { display: block; height: 12px; border: 2px solid var(--edge); background-color: var(--surface);
+.bar i { display: block; width: calc(var(--p, 0) * var(--barmax, 90px)); min-width: 4px; height: 12px; border: 2px solid var(--edge); background-color: var(--surface);
   background-image: repeating-linear-gradient(90deg, var(--bar) 0 6px, transparent 6px 8px) }
-.bar b { font: 400 10px var(--pixel); min-width: 6ch; text-align: right }
+.bar b { font: 700 14px var(--body); min-width: 5.5ch; text-align: right; font-variant-numeric: tabular-nums }
 .muted { color: var(--muted) }
 /* head-to-head: two fighters, one health bar */
 .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: end }
 .vs .mid { font: 400 18px var(--pixel); color: var(--red); padding-bottom: 10px; text-shadow: 2px 2px 0 var(--shadow) }
 .vs select { width: 100% }
 .verdict { margin-top: 20px; display: grid; gap: 10px }
-.split { display: flex; height: 48px; border: 3px solid var(--edge); border-radius: 3px; overflow: hidden; box-shadow: 4px 4px 0 var(--shadow); font: 400 14px/42px var(--pixel) }
+.split { display: flex; height: 48px; border: 3px solid var(--edge); border-radius: 3px; overflow: hidden; box-shadow: 4px 4px 0 var(--shadow); font: 700 20px/42px var(--body) }
 .split div { min-width: 84px; padding: 0 12px; color: #fff; white-space: nowrap; overflow: hidden; transition: flex-basis .4s; text-shadow: 2px 2px 0 rgba(0, 0, 0, .35) }
 .split .a { background: var(--green) } .split .b { background: var(--red); text-align: right }
 .split .a + .b { border-left: 3px solid var(--edge) }
@@ -97,10 +98,10 @@ td.name { font-weight: 700 }
 .kv .r { text-align: right }
 .kv .win { color: var(--green); font-weight: 700 }
 h3 { font: 400 11px/1.5 var(--pixel); text-transform: uppercase; margin: 0 0 12px }
-.rec { font: 400 28px/1.2 var(--pixel); color: var(--ink) }
+.rec { font: 700 40px/1.1 var(--body); color: var(--ink); font-variant-numeric: tabular-nums }
 .note { font-size: 12px; color: var(--muted); margin-top: 10px; max-width: 70ch }
 /* bracket */
-.bracket { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(235px, 1fr); gap: 18px; overflow-x: auto; padding: 2px 6px 10px 2px }
+.bracket { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; padding: 2px 6px 10px 2px }
 .rcol { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
 .rcol h4 { font: 400 10px/1.5 var(--pixel); text-transform: uppercase; margin: 0; color: var(--ink) }
 .rcol h4 span { display: block; font: 500 11px var(--body); text-transform: none; color: var(--muted) }
@@ -110,7 +111,7 @@ h3 { font: 400 11px/1.5 var(--pixel); text-transform: uppercase; margin: 0 0 12p
   padding: 8px 9px; border: 0; background: linear-gradient(90deg, var(--green-soft) var(--w), transparent var(--w)); color: var(--ink);
   font: 500 13px var(--body); cursor: pointer; font-variant-numeric: tabular-nums }
 .match .pl + .pl { border-top: 2px solid var(--edge) }
-.match .pl b { font: 400 9px var(--pixel) }
+.match .pl b { font: 700 13px var(--body); font-variant-numeric: tabular-nums }
 .match .pl .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .match .pl .sd { color: var(--muted); font-size: 11px; margin-right: 4px }
 .match .pl.win { box-shadow: inset 6px 0 0 var(--gold); font-weight: 700 }
@@ -122,7 +123,13 @@ h3 { font: 400 11px/1.5 var(--pixel); text-transform: uppercase; margin: 0 0 12p
 .champ b { display: block; font: 400 14px/1.6 var(--pixel); text-transform: uppercase }
 .champ .muted { color: #3c3416 }
 footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch; display: grid; gap: 6px }
-@media (max-width: 560px) { .vs { grid-template-columns: 1fr } .vs .mid { padding: 0 } .hide-sm { display: none } .board { width: 40px; height: 40px } }
+@media (max-width: 1060px) { .c-lg { display: none } }
+@media (max-width: 900px) { .c-md { display: none } }
+@media (max-width: 640px) { .c-sm { display: none } :root { --barmax: 44px } td, th { padding-inline: 5px } }
+@media (max-width: 420px) { .c-xs { display: none } .pill { margin-left: 4px } th { white-space: normal } #rank-table .pill { display: none } }
+@media (max-width: 360px) { .bar i { display: none } .panel { padding: 8px } td, th { padding-inline: 3px }
+  #rank-table th:first-child, #rank-table td:first-child { display: none } }
+@media (max-width: 560px) { .vs { grid-template-columns: 1fr } .vs .mid { padding: 0 } .board { width: 40px; height: 40px } .panel { padding: 12px } }
 @media (prefers-reduced-motion: reduce) { .split div, nav button, .more { transition: none } }
 </style>
 <style>html, body { margin: 0 } [hidden] { display: none !important }</style>
@@ -176,7 +183,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch
     <div class="scroll" style="margin-top:10px">
       <table id="odds-table">
         <thead><tr>
-          <th class="l">#</th><th class="l">Player</th><th class="hide-sm">Last 32</th><th>Last 16</th><th>QF</th><th>SF</th><th>Final</th><th class="barcell">Champion</th>
+          <th class="l">#</th><th class="l">Player</th><th class="c-md">Last 32</th><th class="c-sm">Last 16</th><th class="c-sm">QF</th><th class="c-xs">SF</th><th>Final</th><th class="barcell">Champion</th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -240,11 +247,11 @@ footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch
         <thead><tr>
           <th class="l">#</th>
           <th class="l sortable" data-k="name" tabindex="0">Player</th>
-          <th class="sortable" data-k="oom" tabindex="0">OoM</th>
-          <th class="sortable" data-k="elo" tabindex="0">Elo</th>
+          <th class="sortable c-sm" data-k="oom" tabindex="0">OoM</th>
+          <th class="sortable c-sm" data-k="elo" tabindex="0">Elo</th>
           <th class="sortable" data-k="form" tabindex="0">Form</th>
-          <th class="sortable" data-k="form20" tabindex="0">Avg (20)</th>
-          <th class="sortable" data-k="form12" tabindex="0">Avg 12m</th>
+          <th class="sortable c-md" data-k="form20" tabindex="0">Avg (20)</th>
+          <th class="sortable c-md" data-k="form12" tabindex="0">Avg 12m</th>
           
           
           
@@ -353,8 +360,8 @@ footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch
     const max = Math.max(...P.map((_, i) => oddsFor(i)[6]), 0.01);
     $("#odds-table tbody").innerHTML = rows.map(({ p, o, pos }) => `<tr>
       <td class="l muted">${pos}</td><td class="l name">${esc(p.name)}${potPill(p)}</td>
-      <td class="hide-sm">${pct(o[1])}</td><td>${pct(o[2])}</td><td>${pct(o[3])}</td><td>${pct(o[4])}</td><td>${pct(o[5])}</td>
-      <td class="barcell"><div class="bar"><i style="width:${(o[6] / max * 90).toFixed(1)}px"></i><b>${pct(o[6], o[6] < 0.01 ? 2 : 1)}</b></div></td></tr>`).join("");
+      <td class="c-md">${pct(o[1])}</td><td class="c-sm">${pct(o[2])}</td><td class="c-sm">${pct(o[3])}</td><td class="c-xs">${pct(o[4])}</td><td>${pct(o[5])}</td>
+      <td class="barcell"><div class="bar"><i style="--p:${(o[6] / max).toFixed(3)}"></i><b>${pct(o[6], o[6] < 0.01 ? 2 : 1)}</b></div></td></tr>`).join("");
     $("#more-odds").hidden = !!q;
     $("#more-odds").textContent = S.showAll ? "Show top 32" : "Show all 128";
     $("#status").textContent = S.oddsLabel || `Based on ${D.n_sims.toLocaleString()} simulated tournaments ${D.fixed_draw ? "on the official draw" : "with random draws"} · form = 25% last 20 matches, 75% last 12 months`;
@@ -435,8 +442,8 @@ footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch
     if (q) rows = rows.filter((r) => r.p.name.toLowerCase().includes(q));
     if (route) rows = rows.filter((r) => r.p.route === route);
     $("#rank-table tbody").innerHTML = rows.map(({ p, i, pos }) => `<tr>
-      <td class="l muted">${pos}</td><td class="l name">${esc(p.name)}${potPill(p)}</td><td>${p.oom ?? "–"}</td><td>${num(p.elo, 0)}</td>
-      <td><b>${num(p.form_mc)}</b></td><td>${num(p.form20)}</td><td>${num(p.form12)}</td>
+      <td class="l muted">${pos}</td><td class="l name">${esc(p.name)}${potPill(p)}</td><td class="c-sm">${p.oom ?? "–"}</td><td class="c-sm">${num(p.elo, 0)}</td>
+      <td><b>${num(p.form_mc)}</b></td><td class="c-md">${num(p.form20)}</td><td class="c-md">${num(p.form12)}</td>
       <td>${pct(oddsFor(i)[6], oddsFor(i)[6] < 0.01 ? 2 : 1)}</td></tr>`).join("");
     document.querySelectorAll("#rank-table th.sortable").forEach((th) => {
       if (th.dataset.k === k) th.setAttribute("aria-sort", dir < 0 ? "descending" : "ascending"); else th.removeAttribute("aria-sort"); });
