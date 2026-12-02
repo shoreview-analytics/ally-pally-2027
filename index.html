@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="2027 PDC World Darts Championship predictor: title odds, head-to-head match odds, an interactive bracket and player rankings.">
+<meta name="theme-color" content="#c6e3cd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2a22" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ally Pally">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shoreview-analytics.github.io/ally-pally-2027/">
+<meta property="og:title" content="Ally Pally 2027 Predictor">
+<meta property="og:description" content="Title odds, head-to-head match odds and an interactive bracket for the 2027 PDC World Darts Championship, from 10,000 simulated tournaments.">
+<meta property="og:image" content="https://shoreview-analytics.github.io/ally-pally-2027/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Ally Pally 2027 Predictor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap">
@@ -129,10 +144,28 @@ footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch
 @media (max-width: 420px) { .c-xs { display: none } .pill { margin-left: 4px } th { white-space: normal } #rank-table .pill { display: none } }
 @media (max-width: 360px) { .bar i { display: none } .panel { padding: 8px } td, th { padding-inline: 3px }
   #rank-table th:first-child, #rank-table td:first-child { display: none } }
-@media (max-width: 560px) { .vs { grid-template-columns: 1fr } .vs .mid { padding: 0 } .board { width: 40px; height: 40px } .panel { padding: 12px } }
+.ts { display: none }
+@media (max-width: 560px) {
+  .vs { grid-template-columns: 1fr } .vs .mid { padding: 0 } .board { width: 38px; height: 38px; box-shadow: 2px 2px 0 var(--shadow) } .panel { padding: 12px }
+  body { padding-block: 10px 32px }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+  header { padding: 10px 12px; gap: 8px; box-shadow: 4px 4px 0 var(--shadow) }
+  header .logo .sub { display: none }
+  h1 { font-size: 14px; line-height: 1.45; text-shadow: 2px 2px 0 var(--surface) }
+  header #built { font-size: 11px; padding: 3px 6px }
+  nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 7px; margin: 10px -4px 12px; padding: 8px 7px 10px 4px }
+  nav button { font-size: 9px; padding: 11px 2px; text-align: center; box-shadow: 3px 3px 0 var(--shadow) }
+  nav button[aria-selected="true"] { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow) }
+  .tl { display: none } .ts { display: inline }
+  .controls { gap: 10px; margin-bottom: 10px } .controls label.f { flex: 1 1 100% } .controls input[type=search], .controls select { width: 100% }
+  .status { font-size: 11px }
+  .pill { font-size: 9px; padding: 3px 4px }
+  #odds-table th:nth-child(2) { width: auto }
+}
 @media (prefers-reduced-motion: reduce) { .split div, nav button, .more { transition: none } }
 </style>
-<style>html, body { margin: 0 } [hidden] { display: none !important }</style>
+<style>html, body { margin: 0 } :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px) } [hidden] { display: none !important }</style>
 </head>
 <body>
 <div class="wrap">
@@ -148,10 +181,10 @@ footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch
   </header>
 
   <nav role="tablist" aria-label="Views">
-    <button role="tab" id="tab-odds" aria-selected="true" data-view="odds">Title odds</button>
-    <button role="tab" id="tab-h2h" aria-selected="false" data-view="h2h">Head-to-head</button>
-    <button role="tab" id="tab-bracket" aria-selected="false" data-view="bracket">Bracket</button>
-    <button role="tab" id="tab-rankings" aria-selected="false" data-view="rankings">Rankings</button>
+    <button role="tab" id="tab-odds" aria-selected="true" data-view="odds"><span class="tl">Title odds</span><span class="ts">Odds</span></button>
+    <button role="tab" id="tab-h2h" aria-selected="false" data-view="h2h"><span class="tl">Head-to-head</span><span class="ts">H2H</span></button>
+    <button role="tab" id="tab-bracket" aria-selected="false" data-view="bracket"><span class="tl">Bracket</span><span class="ts">Bracket</span></button>
+    <button role="tab" id="tab-rankings" aria-selected="false" data-view="rankings"><span class="tl">Rankings</span><span class="ts">Ranks</span></button>
   </nav>
 
   <!-- BRACKET -->
@@ -183,7 +216,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch
     <div class="scroll" style="margin-top:10px">
       <table id="odds-table">
         <thead><tr>
-          <th class="l">#</th><th class="l">Player</th><th class="c-md">Last 32</th><th class="c-sm">Last 16</th><th class="c-sm">QF</th><th class="c-xs">SF</th><th>Final</th><th class="barcell">Champion</th>
+          <th class="l">#</th><th class="l">Player</th><th class="c-md">Last 32</th><th class="c-sm">Last 16</th><th class="c-sm">QF</th><th class="c-xs">SF</th><th class="c-xs">Final</th><th class="barcell">Champion</th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -360,7 +393,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch
     const max = Math.max(...P.map((_, i) => oddsFor(i)[6]), 0.01);
     $("#odds-table tbody").innerHTML = rows.map(({ p, o, pos }) => `<tr>
       <td class="l muted">${pos}</td><td class="l name">${esc(p.name)}${potPill(p)}</td>
-      <td class="c-md">${pct(o[1])}</td><td class="c-sm">${pct(o[2])}</td><td class="c-sm">${pct(o[3])}</td><td class="c-xs">${pct(o[4])}</td><td>${pct(o[5])}</td>
+      <td class="c-md">${pct(o[1])}</td><td class="c-sm">${pct(o[2])}</td><td class="c-sm">${pct(o[3])}</td><td class="c-xs">${pct(o[4])}</td><td class="c-xs">${pct(o[5])}</td>
       <td class="barcell"><div class="bar"><i style="--p:${(o[6] / max).toFixed(3)}"></i><b>${pct(o[6], o[6] < 0.01 ? 2 : 1)}</b></div></td></tr>`).join("");
     $("#more-odds").hidden = !!q;
     $("#more-odds").textContent = S.showAll ? "Show top 32" : "Show all 128";
