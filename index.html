@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Ally Pally 2027 Predictor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
 /* Layout: arcade scoreboard. A header "cabinet" with a dartboard badge, chunky pressable tabs, then one bordered panel per view.
    Old-school game feel from hard offset shadows, thick ink borders, a pixel display face and segmented "health bar" odds.
@@ -32,7 +32,7 @@
   --green: #1d8a4b; --green-soft: #c8ecd3; --red: #d42a3c; --red-soft: #ffd8dc; --gold: #ffc83d; --gold-soft: #fff0bf; --bar: #1d8a4b;
   --board-light: #f3e7c6;
   --pixel: "Press Start 2P", "Courier New", ui-monospace, monospace;
-  --body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "VT323", "Lucida Console", "Courier New", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #101418; --band: #1b2a22; --surface: #1a2027; --surface-2: #222a32; --ink: #f1f4ee; --muted: #a2ada5;
@@ -43,7 +43,7 @@
   --edge: #e9eee6; --shadow: #000000;
   --green: #3fc274; --green-soft: #1d3a29; --red: #ff5b6b; --red-soft: #3d1d22; --gold: #ffcf4d; --gold-soft: #3a3217; --bar: #3fc274; color-scheme: dark }
 * { box-sizing: border-box }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.5;
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 20px; line-height: 1.25;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 48px }
 .wrap { max-width: 1080px; margin: 0 auto }
 /* header cabinet with faint scanlines */
@@ -57,8 +57,8 @@ header { background-color: var(--band); background-image: repeating-linear-gradi
 h1 { font-family: var(--pixel); font-weight: 400; font-size: clamp(15px, 3.4vw, 26px); line-height: 1.35; margin: 0; text-transform: uppercase; text-wrap: balance;
   text-shadow: 3px 3px 0 var(--surface) }
 h1 .red { color: var(--red) }
-.sub { color: var(--muted); font-size: 13px; max-width: 60ch }
-header #built { font: 700 12px/1.5 var(--body); color: var(--ink); background: var(--surface); border: 2px solid var(--edge); padding: 6px 8px; border-radius: 3px }
+.sub { color: var(--muted); font-size: 17px; max-width: 60ch }
+header #built { font: 400 17px/1.2 var(--body); color: var(--ink); background: var(--surface); border: 2px solid var(--edge); padding: 6px 8px; border-radius: 3px }
 /* pressable arcade buttons */
 nav { display: flex; gap: 10px; margin-block: 18px; flex-wrap: wrap }
 nav button, .more { font: 400 11px/1 var(--pixel); text-transform: uppercase; padding: 12px 14px; border: 3px solid var(--edge); background: var(--surface); color: var(--ink);
@@ -71,9 +71,9 @@ button:focus-visible, select:focus-visible, input:focus-visible, th:focus-visibl
 .panel { background: var(--surface); border: 3px solid var(--edge); border-radius: 4px; padding: 18px; box-shadow: 6px 6px 0 var(--shadow) }
 .controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; margin-bottom: 14px }
 label.f { display: grid; gap: 6px; font: 400 9px/1.4 var(--pixel); text-transform: uppercase; color: var(--muted) }
-select, input[type=search] { font: 500 14px var(--body); color: var(--ink); background: var(--surface); border: 2px solid var(--edge); border-radius: 3px;
+select, input[type=search] { font: 400 19px var(--body); color: var(--ink); background: var(--surface); border: 2px solid var(--edge); border-radius: 3px;
   padding: 8px 10px; min-width: 0; box-shadow: 3px 3px 0 var(--shadow) }
-.status { font-size: 12px; color: var(--muted) }
+.status { font-size: 17px; color: var(--muted) }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
 th { font: 400 9px/1.4 var(--pixel); text-transform: uppercase; color: var(--ink); text-align: right; padding: 10px 8px; border-bottom: 3px solid var(--edge);
@@ -84,8 +84,8 @@ th.sortable[aria-sort]::after { content: " \25BC"; color: var(--red) }
 th.sortable[aria-sort="ascending"]::after { content: " \25B2" }
 td { padding: 8px; border-bottom: 2px dotted var(--surface-2); text-align: right; white-space: nowrap }
 tbody tr:hover td { background: var(--gold-soft) }
-td.name { font-weight: 700; white-space: normal; min-width: 9ch }
-.pill { display: inline-block; font: 700 10px/1 var(--body); letter-spacing: .04em; text-transform: uppercase; padding: 4px 5px; border: 2px solid var(--edge); border-radius: 2px; margin-left: 8px; vertical-align: 2px }
+td.name { font-weight: 400; font-size: 21px; white-space: normal; min-width: 9ch }
+.pill { display: inline-block; font: 400 15px/.8 var(--body); letter-spacing: .02em; text-transform: uppercase; padding: 4px 5px; border: 2px solid var(--edge); border-radius: 2px; margin-left: 8px; vertical-align: 2px }
 .pill.seed { background: var(--green); color: #fff }
 .pill.ranked { background: var(--surface-2); color: var(--ink) }
 .pill.q { background: var(--red); color: #fff }
@@ -94,14 +94,14 @@ td.name { font-weight: 700; white-space: normal; min-width: 9ch }
 .bar { display: flex; align-items: center; gap: 8px; justify-content: flex-end }
 .bar i { display: block; width: calc(var(--p, 0) * var(--barmax, 90px)); min-width: 4px; height: 12px; border: 2px solid var(--edge); background-color: var(--surface);
   background-image: repeating-linear-gradient(90deg, var(--bar) 0 6px, transparent 6px 8px) }
-.bar b { font: 700 14px var(--body); min-width: 5.5ch; text-align: right; font-variant-numeric: tabular-nums }
+.bar b { font: 400 21px var(--body); min-width: 5.5ch; text-align: right; font-variant-numeric: tabular-nums }
 .muted { color: var(--muted) }
 /* head-to-head: two fighters, one health bar */
 .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: end }
 .vs .mid { font: 400 18px var(--pixel); color: var(--red); padding-bottom: 10px; text-shadow: 2px 2px 0 var(--shadow) }
 .vs select { width: 100% }
 .verdict { margin-top: 20px; display: grid; gap: 10px }
-.split { display: flex; height: 48px; border: 3px solid var(--edge); border-radius: 3px; overflow: hidden; box-shadow: 4px 4px 0 var(--shadow); font: 700 20px/42px var(--body) }
+.split { display: flex; height: 48px; border: 3px solid var(--edge); border-radius: 3px; overflow: hidden; box-shadow: 4px 4px 0 var(--shadow); font: 400 28px/42px var(--body) }
 .split div { min-width: 84px; padding: 0 12px; color: #fff; white-space: nowrap; overflow: hidden; transition: flex-basis .4s; text-shadow: 2px 2px 0 rgba(0, 0, 0, .35) }
 .split .a { background: var(--green) } .split .b { background: var(--red); text-align: right }
 .split .a + .b { border-left: 3px solid var(--edge) }
@@ -113,31 +113,31 @@ td.name { font-weight: 700; white-space: normal; min-width: 9ch }
 .kv .r { text-align: right }
 .kv .win { color: var(--green); font-weight: 700 }
 h3 { font: 400 11px/1.5 var(--pixel); text-transform: uppercase; margin: 0 0 12px }
-.rec { font: 700 40px/1.1 var(--body); color: var(--ink); font-variant-numeric: tabular-nums }
-.note { font-size: 12px; color: var(--muted); margin-top: 10px; max-width: 70ch }
+.rec { font: 400 56px/1 var(--body); color: var(--ink); font-variant-numeric: tabular-nums }
+.note { font-size: 17px; color: var(--muted); margin-top: 10px; max-width: 75ch }
 /* bracket */
 .bracket { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; padding: 2px 6px 10px 2px }
 .rcol { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
 .rcol h4 { font: 400 10px/1.5 var(--pixel); text-transform: uppercase; margin: 0; color: var(--ink) }
-.rcol h4 span { display: block; font: 500 11px var(--body); text-transform: none; color: var(--muted) }
+.rcol h4 span { display: block; font: 400 16px var(--body); text-transform: none; color: var(--muted) }
 .rmatches { display: flex; flex-direction: column; justify-content: space-around; gap: 12px; flex: 1 }
 .match { border: 2px solid var(--edge); border-radius: 3px; background: var(--surface); overflow: hidden; box-shadow: 3px 3px 0 var(--shadow) }
 .match .pl { --w: 0%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; text-align: left;
   padding: 8px 9px; border: 0; background: linear-gradient(90deg, var(--green-soft) var(--w), transparent var(--w)); color: var(--ink);
-  font: 500 13px var(--body); cursor: pointer; font-variant-numeric: tabular-nums }
+  font: 400 18px var(--body); cursor: pointer; font-variant-numeric: tabular-nums }
 .match .pl + .pl { border-top: 2px solid var(--edge) }
-.match .pl b { font: 700 13px var(--body); font-variant-numeric: tabular-nums }
+.match .pl b { font: 400 19px var(--body); font-variant-numeric: tabular-nums }
 .match .pl .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.match .pl .sd { color: var(--muted); font-size: 11px; margin-right: 4px }
+.match .pl .sd { color: var(--muted); font-size: 15px; margin-right: 4px }
 .match .pl.win { box-shadow: inset 6px 0 0 var(--gold); font-weight: 700 }
 .match .pl.lost { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px }
 .match .pl.tbd { cursor: default; color: var(--muted); font-style: italic; background: none }
 .match .pl:not(.tbd):hover { background-color: var(--gold-soft) }
-.match .meta { font-size: 11px; color: var(--muted); padding: 5px 9px 7px; border-top: 2px dotted var(--surface-2) }
+.match .meta { font-size: 15px; color: var(--muted); padding: 5px 9px 7px; border-top: 2px dotted var(--surface-2) }
 .champ { border: 3px solid var(--edge); border-radius: 3px; padding: 16px; text-align: center; background: var(--gold); color: #121612; box-shadow: 4px 4px 0 var(--shadow) }
 .champ b { display: block; font: 400 14px/1.6 var(--pixel); text-transform: uppercase }
 .champ .muted { color: #3c3416 }
-footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch; display: grid; gap: 6px }
+footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch; display: grid; gap: 6px }
 @media (max-width: 1060px) { .c-lg { display: none } }
 @media (max-width: 900px) { .c-md { display: none } }
 @media (max-width: 640px) { .c-sm { display: none } :root { --barmax: 44px } td, th { padding-inline: 5px } }
@@ -152,15 +152,15 @@ footer { margin-top: 26px; font-size: 12px; color: var(--muted); max-width: 80ch
   header { padding: 10px 12px; gap: 8px; box-shadow: 4px 4px 0 var(--shadow) }
   header .logo .sub { display: none }
   h1 { font-size: 14px; line-height: 1.45; text-shadow: 2px 2px 0 var(--surface) }
-  header #built { font-size: 11px; padding: 3px 6px }
+  header #built { font-size: 15px; padding: 3px 6px }
   nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 7px; margin: 10px -4px 12px; padding: 8px 7px 10px 4px }
   nav button { font-size: 9px; padding: 11px 2px; text-align: center; box-shadow: 3px 3px 0 var(--shadow) }
   nav button[aria-selected="true"] { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow) }
   .tl { display: none } .ts { display: inline }
   .controls { gap: 10px; margin-bottom: 10px } .controls label.f { flex: 1 1 100% } .controls input[type=search], .controls select { width: 100% }
-  .status { font-size: 11px }
-  .pill { font-size: 9px; padding: 3px 4px }
+  .status { font-size: 15px }
+  .pill { font-size: 13px; padding: 3px 4px }
   #odds-table th:nth-child(2) { width: auto }
 }
 @media (prefers-reduced-motion: reduce) { .split div, nav button, .more { transition: none } }
