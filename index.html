@@ -132,6 +132,8 @@ h3 { font: 400 11px/1.5 var(--pixel); text-transform: uppercase; margin: 0 0 12p
 .match .pl .sd { color: var(--muted); font-size: 15px; margin-right: 4px }
 .match .pl.win { box-shadow: inset 6px 0 0 var(--gold); font-weight: 700 }
 .match .pl.lost { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px }
+.match .pl.done { cursor: default }
+.match .pl.done:hover { background-color: transparent }
 .match .pl.tbd { cursor: default; color: var(--muted); font-style: italic; background: none }
 .match .pl:not(.tbd):hover { background-color: var(--gold-soft) }
 .match .meta { font-size: 15px; color: var(--muted); padding: 5px 9px 7px; border-top: 2px dotted var(--surface-2) }
@@ -493,9 +495,30 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
   function loadPicks() {
     W = emptyPicks();
     try { const s = JSON.parse(store.get(drawKey()) || "null"); if (Array.isArray(s) && s.length === 7) W = s; } catch (e) {}
+    applyResults();
+  }
+  // Matches already played: their winners are fixed in the bracket and can't be changed.
+  let LOCK = null;
+  function applyResults() {
+    LOCK = [64, 32, 16, 8, 4, 2, 1].map((n) => Array(n).fill(null));
+    const res = new Map((D.results || []).map(([a, b, win, score]) => [Math.min(a, b) + "-" + Math.max(a, b), [win, score]]));
+    if (!res.size) return;
+    for (let r = 0; r < 7; r++) for (let m = 0; m < W[r].length; m++) {
+      const [a, b] = players(r, m);
+      if (a == null || b == null) continue;
+      const hit = res.get(Math.min(a, b) + "-" + Math.max(a, b));
+      if (!hit) continue;
+      const old = W[r][m];
+      W[r][m] = hit[0]; LOCK[r][m] = hit[1];
+      if (old != null && old !== hit[0]) {          // a user pick that went the other way: clear what depended on it
+        let mm = m;
+        for (let rr = r + 1; rr < 7; rr++) { mm = Math.floor(mm / 2); if (W[rr][mm] === old) W[rr][mm] = null; else break; }
+      }
+    }
   }
   const players = (r, m) => r === 0 ? [2 * m, 2 * m + 1] : [W[r - 1][2 * m], W[r - 1][2 * m + 1]];
   function pick(r, m, i) {
+    if (LOCK && LOCK[r][m]) return;
     const old = W[r][m];
     W[r][m] = old === i ? null : i;                       // clicking the current pick removes it
     if (old != null && W[r][m] !== old) {                 // clear later picks that relied on the old winner
@@ -517,14 +540,16 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
     const pa = a != null && b != null ? prob(a, b, ft, S.src) : null;
     const row = (i, p) => {
       if (i == null) return `<button class="pl tbd" type="button" disabled><span class="nm">Winner of earlier match</span><span></span></button>`;
-      const cls = W[r][m] === i ? "win" : W[r][m] != null ? "lost" : "";
+      const cls = (W[r][m] === i ? "win" : W[r][m] != null ? "lost" : "") + (LOCK && LOCK[r][m] ? " done" : "");
       const w = p == null ? 0 : p * 100;
       return `<button class="pl ${cls}" type="button" style="--w:${w.toFixed(1)}%" data-r="${r}" data-m="${m}" data-i="${i}"
         aria-pressed="${W[r][m] === i}" aria-label="Pick ${esc(P[i].name)} to win${p == null ? "" : ", " + pct(p)}">
         <span class="nm">${seedTag(P[i])}${esc(P[i].name)}</span><b>${p == null ? "" : pct(p)}</b></button>`;
     };
     let meta = "";
-    if (a != null && b != null) {
+    if (LOCK && LOCK[r][m]) {
+      meta = `<div class="meta"><b>Played: ${esc(P[W[r][m]].name)} won ${LOCK[r][m]}</b></div>`;
+    } else if (a != null && b != null) {
       const h = H2H.get(Math.min(a, b) + "-" + Math.max(a, b));
       const rec = h ? `H2H ${h[0] === a ? h[2] : h[3]}–${h[0] === a ? h[3] : h[2]}` : "No previous meetings";
       meta = `<div class="meta">${rec} · fair odds ${(1 / pa).toFixed(2)} / ${(1 / (1 - pa)).toFixed(2)}</div>`;
@@ -584,7 +609,7 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
     pick(+b.dataset.r, +b.dataset.m, +b.dataset.i);
   });
   $("#fav-fill").addEventListener("click", fillFavourites);
-  $("#reset-picks").addEventListener("click", () => { W = emptyPicks(); savePicks(); renderBracket(); });
+  $("#reset-picks").addEventListener("click", () => { W = emptyPicks(); applyResults(); savePicks(); renderBracket(); });
   $("#q-rank").addEventListener("input", renderRankings);
   $("#route").addEventListener("change", renderRankings);
   document.querySelectorAll("#rank-table th.sortable").forEach((th) => {
