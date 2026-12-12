@@ -85,6 +85,10 @@ th.sortable[aria-sort]::after { content: " \25BC"; color: var(--red) }
 th.sortable[aria-sort="ascending"]::after { content: " \25B2" }
 td { padding: 8px; border-bottom: 2px dotted var(--surface-2); text-align: right; white-space: nowrap }
 tbody tr:hover td { background: var(--gold-soft) }
+tr.out td { color: var(--muted) }
+tr.out td.name { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--red) }
+tr.out .pill { opacity: .5 }
+tr.out .bar i { opacity: .35 }
 td.name { font-weight: 400; font-size: 21px; white-space: normal; min-width: 9ch }
 .pill { display: inline-block; font: 400 15px/.8 var(--body); letter-spacing: .02em; text-transform: uppercase; padding: 4px 5px; border: 2px solid var(--edge); border-radius: 2px; margin-left: 8px; vertical-align: 2px }
 .pill.seed { background: var(--green); color: #fff }
@@ -387,6 +391,7 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
     if (p.rank <= 64) return `<span class="pill ranked">Ranked</span>`;
     return p.route === "Int'l qualifier" ? `<span class="pill q">Q</span>` : "";
   }
+  const isOut = (i) => !!(D && D.results && D.results.some(([a, b, win]) => (a === i || b === i) && win !== i));
   function oddsFor(i) { return S.odds ? S.odds[i] : P[i].odds_mc; }
   function renderOdds() {
     const q = $("#q-odds").value.trim().toLowerCase();
@@ -394,7 +399,7 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
     rows.forEach((r, n) => r.pos = n + 1);
     if (q) rows = rows.filter((r) => r.p.name.toLowerCase().includes(q)); else if (!S.showAll) rows = rows.slice(0, 32);
     const max = Math.max(...P.map((_, i) => oddsFor(i)[6]), 0.01);
-    $("#odds-table tbody").innerHTML = rows.map(({ p, o, pos }) => `<tr>
+    $("#odds-table tbody").innerHTML = rows.map(({ p, i, o, pos }) => `<tr${isOut(i) ? ' class="out"' : ""}>
       <td class="l muted">${pos}</td><td class="l name">${esc(p.name)}${potPill(p)}</td>
       <td class="c-md">${pct(o[1])}</td><td class="c-sm">${pct(o[2])}</td><td class="c-sm">${pct(o[3])}</td><td class="c-xs">${pct(o[4])}</td><td class="c-xs">${pct(o[5])}</td>
       <td class="barcell"><div class="bar"><i style="--p:${(o[6] / max).toFixed(3)}"></i><b>${pct(o[6], o[6] < 0.01 ? 2 : 1)}</b></div></td></tr>`).join("");
@@ -406,7 +411,7 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
   // Player A: everyone, by ranking (Order of Merit; unranked players after, by Elo).
   function fillA(val) {
     const opts = P.map((p, i) => ({ p, i })).sort((a, b) => (a.p.oom ?? 9999) - (b.p.oom ?? 9999) || b.p.elo - a.p.elo);
-    $("#pa").innerHTML = opts.map(({ p, i }) => `<option value="${i}">${p.oom ? p.oom + ". " : ""}${esc(p.name)}</option>`).join("");
+    $("#pa").innerHTML = opts.map(({ p, i }) => `<option value="${i}">${p.oom ? p.oom + ". " : ""}${esc(p.name)}${isOut(i) ? " (out)" : ""}</option>`).join("");
     $("#pa").value = String(val);
   }
   // Player B: Player A's path through the official draw - round 1 opponent, then everyone A could meet in round 2,
@@ -431,7 +436,7 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
     } else {
       sel.innerHTML = pathGroups(a).map(({ r, opp, reach }) =>
         `<optgroup label="${RNAME[r]} · first to ${ROUNDS[r]} sets">` +
-        opp.map((x) => `<option value="${x}" data-round="${r}">${esc(P[x].name)}${r ? ` (gets there ${pct(reach(x), 0)})` : ""}</option>`).join("") +
+        opp.map((x) => `<option value="${x}" data-round="${r}">${esc(P[x].name)}${isOut(x) ? " (out)" : r ? ` (gets there ${pct(reach(x), 0)})` : ""}</option>`).join("") +
         `</optgroup>`).join("");
     }
     sel.value = String(val != null && sel.querySelector(`option[value="${val}"]`) ? val : sel.options[0].value);
@@ -477,7 +482,7 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
     rows.forEach((r, n) => r.pos = n + 1);
     if (q) rows = rows.filter((r) => r.p.name.toLowerCase().includes(q));
     if (route) rows = rows.filter((r) => r.p.route === route);
-    $("#rank-table tbody").innerHTML = rows.map(({ p, i, pos }) => `<tr>
+    $("#rank-table tbody").innerHTML = rows.map(({ p, i, pos }) => `<tr${isOut(i) ? ' class="out"' : ""}>
       <td class="l muted">${pos}</td><td class="l name">${esc(p.name)}${potPill(p)}</td><td class="c-sm">${p.oom ?? "–"}</td><td class="c-sm">${num(p.elo, 0)}</td>
       <td><b>${num(p.form_mc)}</b></td><td class="c-md">${num(p.form20)}</td><td class="c-md">${num(p.form12)}</td>
       <td>${pct(oddsFor(i)[6], oddsFor(i)[6] < 0.01 ? 2 : 1)}</td></tr>`).join("");
