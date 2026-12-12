@@ -391,6 +391,10 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
     if (p.rank <= 64) return `<span class="pill ranked">Ranked</span>`;
     return p.route === "Int'l qualifier" ? `<span class="pill q">Q</span>` : "";
   }
+  const marketFor = (i, j) => {            // bookmaker consensus for i beating j, or null
+    const hit = (D && D.market || []).find(([a, b]) => (a === i && b === j) || (a === j && b === i));
+    return hit ? { p: hit[0] === i ? hit[2] : 1 - hit[2], books: hit[3] } : null;
+  };
   const isOut = (i) => !!(D && D.results && D.results.some(([a, b, win]) => (a === i || b === i) && win !== i));
   function oddsFor(i) { return S.odds ? S.odds[i] : P[i].odds_mc; }
   function renderOdds() {
@@ -462,7 +466,8 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
         row("Leg won against throw", pct(r.brk), pct(1 - r.hold), 0)) +
       (r.long ? row("50/50 blend", pct(r.raw), pct(1 - r.raw), Math.sign(r.raw - 0.5)) +
         row("<b>Long-format adjusted</b>", `<b>${pct(r.p)}</b>`, `<b>${pct(1 - r.p)}</b>`, Math.sign(r.p - 0.5))
-        : row("<b>Blend</b>", `<b>${pct(r.p)}</b>`, `<b>${pct(1 - r.p)}</b>`, Math.sign(r.p - 0.5)));
+        : row("<b>Blend</b>", `<b>${pct(r.p)}</b>`, `<b>${pct(1 - r.p)}</b>`, Math.sign(r.p - 0.5))) +
+      (() => { const mk = marketFor(i, j); return mk ? row(`Bookmakers (${mk.books})`, pct(mk.p), pct(1 - mk.p), 0) : ""; })();
     const key = Math.min(i, j) + "-" + Math.max(i, j), h = H2H.get(key);
     if (h) { const wa = h[0] === i ? h[2] : h[3], wb = h[0] === i ? h[3] : h[2];
       $("#rec").textContent = `${wa}–${wb}`; $("#last").textContent = `Last met ${h[4]}: ${h[5]}. ${h[6]}.`; }
@@ -557,7 +562,8 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
     } else if (a != null && b != null) {
       const h = H2H.get(Math.min(a, b) + "-" + Math.max(a, b));
       const rec = h ? `H2H ${h[0] === a ? h[2] : h[3]}–${h[0] === a ? h[3] : h[2]}` : "No previous meetings";
-      meta = `<div class="meta">${rec} · fair odds ${(1 / pa).toFixed(2)} / ${(1 / (1 - pa)).toFixed(2)}</div>`;
+      const mk = marketFor(a, b);
+      meta = `<div class="meta">${rec} · fair odds ${(1 / pa).toFixed(2)} / ${(1 / (1 - pa)).toFixed(2)}${mk ? ` · bookmakers ${pct(mk.p, 0)} / ${pct(1 - mk.p, 0)}` : ""}</div>`;
     }
     return `<div class="match">${row(a, pa)}${row(b, pa == null ? null : 1 - pa)}${meta}</div>`;
   }
