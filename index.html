@@ -367,11 +367,11 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
   const eloP = (a, b) => 1 / (1 + Math.pow(10, (b.elo - a.elo) / 400));
   const probCache = new Map();
   // Long formats (sets, or first to 8+ legs): favourites win more often than the raw blend says,
-  // so the blend is sharpened as sigmoid(K * logit(p)). K was fitted on 2020-23 TV matches.
+  // so the blend is sharpened as sigmoid(K * logit(p)). World Championship (sets) and long legs formats have their own K.
   const sharpen = (p, k) => { p = Math.min(Math.max(p, 1e-9), 1 - 1e-9); return 1 / (1 + Math.pow((1 - p) / p, k)); };
   function matchParts(i, j, sets, ft, src) {
     const a = P[i], b = P[j], pe = eloP(a, b), fa = formOf(a, src), fb = formOf(b, src);
-    const long = sets || ft >= 8, k = long ? (D.long_format_k ?? 1.4) : 1;
+    const long = sets || ft >= 8, k = sets ? (D.long_format_k ?? 1.12) : long ? (D.long_legs_k ?? 1.36) : 1;
     if (fa == null || fb == null) return { pe, ps: null, raw: pe, p: sharpen(pe, k), long, hold: null, brk: null };
     const [hold, brk] = legProbs(fa, fb);
     const ps = sets ? setsMatch(hold, brk, ft) : legsMatch(hold, brk, ft);
@@ -467,7 +467,7 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
       (r.long ? row("50/50 blend", pct(r.raw), pct(1 - r.raw), Math.sign(r.raw - 0.5)) +
         row("<b>Long-format adjusted</b>", `<b>${pct(r.p)}</b>`, `<b>${pct(1 - r.p)}</b>`, Math.sign(r.p - 0.5))
         : row("<b>Blend</b>", `<b>${pct(r.p)}</b>`, `<b>${pct(1 - r.p)}</b>`, Math.sign(r.p - 0.5))) +
-      (() => { const mk = marketFor(i, j); return mk ? row(`Bookmakers (${mk.books})`, pct(mk.p), pct(1 - mk.p), 0) : ""; })();
+      (() => { const mk = marketFor(i, j); return mk ? row(mk.books > 1 ? `Bookmakers (${mk.books})` : "Prediction market", pct(mk.p), pct(1 - mk.p), 0) : ""; })();
     const key = Math.min(i, j) + "-" + Math.max(i, j), h = H2H.get(key);
     if (h) { const wa = h[0] === i ? h[2] : h[3], wb = h[0] === i ? h[3] : h[2];
       $("#rec").textContent = `${wa}–${wb}`; $("#last").textContent = `Last met ${h[4]}: ${h[5]}. ${h[6]}.`; }
@@ -563,7 +563,7 @@ footer { margin-top: 26px; font-size: 17px; color: var(--muted); max-width: 80ch
       const h = H2H.get(Math.min(a, b) + "-" + Math.max(a, b));
       const rec = h ? `H2H ${h[0] === a ? h[2] : h[3]}–${h[0] === a ? h[3] : h[2]}` : "No previous meetings";
       const mk = marketFor(a, b);
-      meta = `<div class="meta">${rec} · fair odds ${(1 / pa).toFixed(2)} / ${(1 / (1 - pa)).toFixed(2)}${mk ? ` · bookmakers ${pct(mk.p, 0)} / ${pct(1 - mk.p, 0)}` : ""}</div>`;
+      meta = `<div class="meta">${rec} · fair odds ${(1 / pa).toFixed(2)} / ${(1 / (1 - pa)).toFixed(2)}${mk ? ` · ${mk.books > 1 ? "bookmakers" : "market"} ${pct(mk.p, 0)} / ${pct(1 - mk.p, 0)}` : ""}</div>`;
     }
     return `<div class="match">${row(a, pa)}${row(b, pa == null ? null : 1 - pa)}${meta}</div>`;
   }
